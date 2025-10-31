@@ -157,30 +157,30 @@ export default function QuizMode() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-100 py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-pink-100 py-4 px-2 sm:py-8 sm:px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-8">
           {/* Header */}
-          <div className="mb-6">
+          <div className="mb-4 sm:mb-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-2xl font-bold text-gray-800">Vokabel-Abfrage</h2>
-              <div className="text-sm text-gray-600">
+              <h2 className="text-lg sm:text-2xl font-bold text-gray-800">Vokabel-Abfrage</h2>
+              <div className="text-xs sm:text-sm text-gray-600">
                 {currentIndex + 1} / {quizWords.length}
               </div>
             </div>
             
             {/* Mode Selector */}
-            <div className="flex justify-center gap-2 mb-4">
+            <div className="flex flex-col sm:flex-row justify-center gap-2 mb-4">
               <button
                 onClick={() => {
                   setGameMode('de-en');
                   setUserAnswer('');
                   setShowResult(false);
                 }}
-                className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+                className={`min-h-[48px] px-4 py-3 rounded-lg font-semibold text-sm sm:text-base transition-colors touch-manipulation ${
                   gameMode === 'de-en'
                     ? 'bg-purple-600 text-white'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    : 'bg-gray-200 text-gray-700 active:bg-gray-300'
                 }`}
               >
                 Deutsch → Englisch
@@ -191,24 +191,24 @@ export default function QuizMode() {
                   setUserAnswer('');
                   setShowResult(false);
                 }}
-                className={`px-4 py-2 rounded-lg font-semibold transition-colors ${
+                className={`min-h-[48px] px-4 py-3 rounded-lg font-semibold text-sm sm:text-base transition-colors touch-manipulation ${
                   gameMode === 'en-de'
                     ? 'bg-purple-600 text-white'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    : 'bg-gray-200 text-gray-700 active:bg-gray-300'
                 }`}
               >
                 Englisch → Deutsch
               </button>
             </div>
 
-            <div className="w-full bg-gray-200 rounded-full h-3">
+            <div className="w-full bg-gray-200 rounded-full h-2 sm:h-3">
               <div
-                className="bg-purple-600 h-3 rounded-full transition-all duration-300"
+                className="bg-purple-600 h-2 sm:h-3 rounded-full transition-all duration-300"
                 style={{ width: `${((currentIndex + 1) / quizWords.length) * 100}%` }}
               ></div>
             </div>
             
-            <div className="mt-4 flex justify-between items-center text-sm text-gray-600">
+            <div className="mt-3 sm:mt-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs sm:text-sm text-gray-600">
               <div>
                 Punktzahl: {score} / {totalAnswered}
                 {totalAnswered > 0 && (
@@ -224,25 +224,25 @@ export default function QuizMode() {
           </div>
 
           {/* Main Content */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {/* Question Card */}
-            <div className="bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl p-8 text-white shadow-lg text-center">
-              <div className="text-sm uppercase tracking-wide mb-4 opacity-80">
+            <div className="bg-gradient-to-r from-purple-500 to-pink-600 rounded-xl p-4 sm:p-8 text-white shadow-lg text-center">
+              <div className="text-xs sm:text-sm uppercase tracking-wide mb-3 sm:mb-4 opacity-80">
                 Übersetze:
               </div>
-              <h1 className="text-5xl font-bold mb-4">
+              <h1 className="text-3xl sm:text-5xl font-bold mb-3 sm:mb-4 break-words">
                 {gameMode === 'de-en' ? currentWord.translation : currentWord.word}
               </h1>
               {gameMode === 'en-de' && currentWord.example && (
-                <div className="text-sm opacity-80 mt-4 italic">
+                <div className="text-xs sm:text-sm opacity-80 mt-3 sm:mt-4 italic break-words">
                   Beispiel: {currentWord.example}
                 </div>
               )}
             </div>
 
             {/* Answer Input */}
-            <div className="space-y-4">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <div className="space-y-3 sm:space-y-4">
+              <label className="block text-xs sm:text-sm font-semibold text-gray-700 mb-2">
                 Deine Antwort:
               </label>
               <input
@@ -256,7 +256,7 @@ export default function QuizMode() {
                 }}
                 disabled={showResult}
                 placeholder="Tippe deine Antwort hier..."
-                className={`w-full p-4 text-xl border-2 rounded-lg font-semibold transition-all ${
+                className={`w-full p-4 text-lg sm:text-xl border-2 rounded-lg font-semibold transition-all touch-manipulation ${
                   showResult
                     ? isCorrect
                       ? 'bg-green-50 border-green-500 text-green-800'
@@ -264,40 +264,41 @@ export default function QuizMode() {
                     : 'bg-white border-purple-300 focus:border-purple-500 focus:ring-2 focus:ring-purple-200'
                 }`}
                 autoFocus
+                autoComplete="off"
               />
             </div>
 
             {/* Result */}
             {showResult && (
               <div
-                className={`rounded-xl p-6 ${
+                className={`rounded-xl p-4 sm:p-6 ${
                   isCorrect
                     ? 'bg-green-50 border-2 border-green-200'
                     : 'bg-red-50 border-2 border-red-200'
                 }`}
               >
-                <div className="flex items-center gap-3 mb-3">
+                <div className="flex items-center gap-2 sm:gap-3 mb-3">
                   {isCorrect ? (
                     <>
-                      <span className="text-3xl">✅</span>
-                      <span className="text-xl font-bold text-green-700">Richtig! Sehr gut!</span>
+                      <span className="text-2xl sm:text-3xl">✅</span>
+                      <span className="text-lg sm:text-xl font-bold text-green-700">Richtig! Sehr gut!</span>
                     </>
                   ) : (
                     <>
-                      <span className="text-3xl">❌</span>
-                      <span className="text-xl font-bold text-red-700">Leider nicht richtig</span>
+                      <span className="text-2xl sm:text-3xl">❌</span>
+                      <span className="text-lg sm:text-xl font-bold text-red-700">Leider nicht richtig</span>
                     </>
                   )}
                 </div>
-                <div className="text-gray-700">
-                  <p>
+                <div className="text-sm sm:text-base text-gray-700">
+                  <p className="break-words">
                     <span className="font-semibold">Richtige Antwort:</span>{' '}
                     <span className={`font-bold ${isCorrect ? 'text-green-700' : 'text-red-700'}`}>
                       {correctAnswer}
                     </span>
                   </p>
                   {currentWord.example && (
-                    <p className="mt-3 italic text-gray-600">
+                    <p className="mt-3 italic text-gray-600 break-words">
                       Beispielsatz: {currentWord.example}
                     </p>
                   )}
@@ -306,19 +307,19 @@ export default function QuizMode() {
             )}
 
             {/* Action Buttons */}
-            <div className="flex justify-center gap-4 pt-4">
+            <div className="flex justify-center gap-2 sm:gap-4 pt-4">
               {!showResult ? (
                 <button
                   onClick={handleSubmit}
                   disabled={!userAnswer.trim()}
-                  className="px-8 py-3 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold text-white transition-colors shadow-lg transform hover:scale-105"
+                  className="min-h-[48px] w-full sm:w-auto px-8 py-3 bg-purple-600 active:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold text-white transition-colors shadow-lg transform active:scale-95 touch-manipulation text-base sm:text-lg"
                 >
                   Antwort absenden ✓
                 </button>
               ) : (
                 <button
                   onClick={handleNext}
-                  className="px-8 py-3 bg-purple-600 hover:bg-purple-700 rounded-lg font-semibold text-white transition-colors shadow-lg transform hover:scale-105"
+                  className="min-h-[48px] w-full sm:w-auto px-8 py-3 bg-purple-600 active:bg-purple-700 rounded-lg font-semibold text-white transition-colors shadow-lg transform active:scale-95 touch-manipulation text-base sm:text-lg"
                 >
                   Nächste Frage →
                 </button>

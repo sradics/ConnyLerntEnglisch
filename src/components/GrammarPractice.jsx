@@ -59,24 +59,24 @@ export default function GrammarPractice() {
   const isCorrect = selectedAnswer === currentExercise.correctAnswer;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 py-4 px-2 sm:py-8 sm:px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="bg-white rounded-2xl shadow-xl p-4 sm:p-8">
           {/* Header */}
-          <div className="mb-6">
+          <div className="mb-4 sm:mb-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-2xl font-bold text-gray-800">Grammatikübungen</h2>
-              <div className="text-sm text-gray-600">
+              <h2 className="text-lg sm:text-2xl font-bold text-gray-800">Grammatikübungen</h2>
+              <div className="text-xs sm:text-sm text-gray-600">
                 {currentIndex + 1} / {currentExercises.length}
               </div>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-3">
+            <div className="w-full bg-gray-200 rounded-full h-2 sm:h-3">
               <div
-                className="bg-emerald-600 h-3 rounded-full transition-all duration-300"
+                className="bg-emerald-600 h-2 sm:h-3 rounded-full transition-all duration-300"
                 style={{ width: `${((currentIndex + 1) / currentExercises.length) * 100}%` }}
               ></div>
             </div>
-            <div className="mt-4 text-center text-sm text-gray-600">
+            <div className="mt-3 sm:mt-4 text-center text-xs sm:text-sm text-gray-600">
               Punktzahl: {score} / {totalAnswered}
               {totalAnswered > 0 && (
                 <span className="ml-2 text-emerald-600 font-semibold">
@@ -87,28 +87,28 @@ export default function GrammarPractice() {
           </div>
 
           {/* Main Content */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {/* Topic */}
-            <div className="bg-emerald-100 rounded-lg p-3 text-center">
-              <span className="text-emerald-700 font-semibold">
+            <div className="bg-emerald-100 rounded-lg p-2 sm:p-3 text-center">
+              <span className="text-xs sm:text-sm text-emerald-700 font-semibold">
                 Thema: {currentExercise.topic}
               </span>
             </div>
 
             {/* Question */}
-            <div className="bg-gray-50 rounded-xl p-6 border-2 border-emerald-200">
-              <div className="text-sm text-gray-500 mb-2">Frage:</div>
-              <p className="text-xl text-gray-800 leading-relaxed">
+            <div className="bg-gray-50 rounded-xl p-4 sm:p-6 border-2 border-emerald-200">
+              <div className="text-xs sm:text-sm text-gray-500 mb-2">Frage:</div>
+              <p className="text-base sm:text-xl text-gray-800 leading-relaxed break-words">
                 {currentExercise.question}
               </p>
             </div>
 
             {/* Options */}
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3">
               {currentExercise.options.map((option, index) => {
                 const isSelected = selectedAnswer === option;
                 const isCorrectOption = option === currentExercise.correctAnswer;
-                let buttonClass = "w-full text-left p-4 rounded-lg border-2 transition-all duration-200 font-semibold";
+                let buttonClass = "w-full text-left p-3 sm:p-4 rounded-lg border-2 transition-all duration-200 font-semibold min-h-[48px] touch-manipulation text-sm sm:text-base break-words";
 
                 if (showResult) {
                   if (isCorrectOption) {
@@ -121,7 +121,7 @@ export default function GrammarPractice() {
                 } else {
                   buttonClass += isSelected
                     ? " bg-emerald-100 border-emerald-500 text-emerald-800 transform scale-105"
-                    : " bg-white border-gray-300 text-gray-700 hover:border-emerald-400 hover:bg-emerald-50";
+                    : " bg-white border-gray-300 text-gray-700 active:border-emerald-400 active:bg-emerald-50";
                 }
 
                 return (
@@ -140,30 +140,30 @@ export default function GrammarPractice() {
             {/* Result */}
             {showResult && (
               <div
-                className={`rounded-xl p-6 ${
+                className={`rounded-xl p-4 sm:p-6 ${
                   isCorrect
                     ? 'bg-green-50 border-2 border-green-200'
                     : 'bg-red-50 border-2 border-red-200'
                 }`}
               >
-                <div className="flex items-center gap-3 mb-3">
+                <div className="flex items-center gap-2 sm:gap-3 mb-3">
                   {isCorrect ? (
                     <>
-                      <span className="text-3xl">✅</span>
-                      <span className="text-xl font-bold text-green-700">Richtig!</span>
+                      <span className="text-2xl sm:text-3xl">✅</span>
+                      <span className="text-lg sm:text-xl font-bold text-green-700">Richtig!</span>
                     </>
                   ) : (
                     <>
-                      <span className="text-3xl">❌</span>
-                      <span className="text-xl font-bold text-red-700">Leider falsch</span>
+                      <span className="text-2xl sm:text-3xl">❌</span>
+                      <span className="text-lg sm:text-xl font-bold text-red-700">Leider falsch</span>
                     </>
                   )}
                 </div>
-                <div className="text-gray-700">
+                <div className="text-sm sm:text-base text-gray-700">
                   <p className="font-semibold mb-2">Erklärung:</p>
-                  <p>{currentExercise.explanation}</p>
+                  <p className="break-words">{currentExercise.explanation}</p>
                   {!isCorrect && (
-                    <p className="mt-2">
+                    <p className="mt-2 break-words">
                       <span className="font-semibold">Richtige Antwort:</span>{' '}
                       <span className="text-green-700">{currentExercise.correctAnswer}</span>
                     </p>
@@ -173,19 +173,19 @@ export default function GrammarPractice() {
             )}
 
             {/* Action Buttons */}
-            <div className="flex justify-center gap-4 pt-4">
+            <div className="flex justify-center gap-2 sm:gap-4 pt-4">
               {!showResult ? (
                 <button
                   onClick={handleSubmit}
                   disabled={!selectedAnswer}
-                  className="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold text-white transition-colors shadow-lg transform hover:scale-105"
+                  className="min-h-[48px] w-full sm:w-auto px-8 py-3 bg-emerald-600 active:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg font-semibold text-white transition-colors shadow-lg transform active:scale-95 touch-manipulation text-base sm:text-lg"
                 >
                   Antwort absenden
                 </button>
               ) : (
                 <button
                   onClick={handleNext}
-                  className="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 rounded-lg font-semibold text-white transition-colors shadow-lg transform hover:scale-105"
+                  className="min-h-[48px] w-full sm:w-auto px-8 py-3 bg-emerald-600 active:bg-emerald-700 rounded-lg font-semibold text-white transition-colors shadow-lg transform active:scale-95 touch-manipulation text-base sm:text-lg"
                 >
                   {currentIndex < currentExercises.length - 1 ? 'Nächste Frage →' : 'Neu starten ↻'}
                 </button>
